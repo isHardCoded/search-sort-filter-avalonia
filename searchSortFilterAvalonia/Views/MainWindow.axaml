@@ -6,15 +6,33 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="searchSortFilterAvalonia.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
+        Width="800"
+        Height="450"
         Icon="/Assets/avalonia-logo.ico"
         Title="searchSortFilterAvalonia">
 
-    <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+    <Design.DataContext> 
         <vm:MainWindowViewModel/>
     </Design.DataContext>
 
-    <TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    <StackPanel Margin="20" Spacing="10">
+		<StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+            <TextBox Watermark="Search..." Text="{Binding SearchText}" Width="600" />
+			<ComboBox ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}" />
+            <ComboBox ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SelectedSort}" />
+        </StackPanel>
+
+        <ListBox ItemsSource="{Binding Products}" Height="400" ScrollViewer.HorizontalScrollBarVisibility="Visible">
+			<ListBox.ItemTemplate>
+				<DataTemplate>
+                    <StackPanel>
+						<TextBlock Text="{Binding Name}" />
+                        <TextBlock Text="{Binding Category}" />
+                        <TextBlock Text="{Binding Price}" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </StackPanel>
 
 </Window>
